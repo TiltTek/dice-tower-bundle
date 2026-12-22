@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b536f6898a38798ad35ca77e1744cd6587876c4afdd69873f7702fdfc08e5c25 -->
+<!-- phil-dev source-sha256=7d154a0c9e3eb38f69bda8e561d5bf0c29374b7b84f053b18fc17547260abd26 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `tilttek/dice-tower-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/ux-kit-bundle` 0.10, la version mineure qui sort avec lui, et aucune
+  plus ancienne.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
+- Exige `tilttek/dice-bundle` 0.3.1-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.2.0-alpha - 2026-12-18
 
