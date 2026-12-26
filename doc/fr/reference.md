@@ -1,14 +1,15 @@
-<!-- phil-dev source-sha256=b1611e58a1d04c0849c806ee50265899cb4d844ba08f1e57bfa5f5c5898e4a11 -->
+<!-- phil-dev source-sha256=b6a228e308a88f6e915d88bace48cdc218faa4e44832435ee6d2d3bfbc9ec1da -->
 # Référence
 
 | Type | Rôle |
 |---|---|
 | `TilttekDiceTowerBundle` | Le bundle : sa configuration et ses services |
-| `Domain\Model\TowerDrop` | Un jet déposé dans la tour d'une table : sa position dans cette tour, la table, le jet, le lanceur et le moment |
+| `Domain\Model\TowerDrop` | Un jet déposé dans la tour d'une table : sa position dans cette tour, la table, le jet, le lanceur et le moment, en UTC |
 | `Domain\Model\TowerCursor` | Le curseur de la tour d'une table : sa dernière position et la génération de son sujet |
 | `Domain\Contract\TowerDropRepository` | Le journal des tours et le curseur de chaque table |
 | `Application\DiceTower` | Jets déposés, entrées lues dans l'ordre, entrées manquées relues, dépôts d'un lanceur effacés, sujet renouvelé |
 | `Application\TowerEntry` | Une entrée telle que tous les joueurs de la table la voient, et sa charge utile |
+| `Application\TowerPage` | Les entrées qui suivent une position, et si d'autres les suivent |
 | `Application\RollSummary` | Le résumé borné d'un jet enregistré |
 | `Application\TowerTopics` | Le sujet de la tour de chaque table, à sa génération courante |
 | `Application\TowerRelays` | Remet chaque entrée aux relais, immédiatement ou par un bus |
@@ -44,6 +45,9 @@
 | Route | Chemin |
 |---|---|
 | `tilttek_dice_tower_entries` | `GET /dice-tower/{table}/entries?after={position}` |
+
+La route répond `{"entries": […], "more": false, "hub": "…"}` : les entrées, si d'autres les suivent, et l'adresse où
+s'abonner, nulle sans hub.
 
 | Ressources | Ce qu'elles sont |
 |---|---|

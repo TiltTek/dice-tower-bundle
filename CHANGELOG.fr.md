@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7d154a0c9e3eb38f69bda8e561d5bf0c29374b7b84f053b18fc17547260abd26 -->
+<!-- phil-dev source-sha256=3cbea6690e1af046a1e045dc0b1bb8c267d6831949b1dd8c91fe8e9b701f7a55 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,44 @@
 Tous les changements notables de `tilttek/dice-tower-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Ajouté
+
+- `DiceTower::after()` donne une `TowerPage` : les entrées qui suivent une position, et si d'autres les suivent. La
+  réponse de la route des entrées manquées le dit aussi, par `more`.
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/ux-kit-bundle` 0.11, la version mineure qui sort avec lui, et aucune
+  plus ancienne.
+
+### Sécurité
+
+- Exige `tilttek/dice` 0.4.0-alpha et `tilttek/dice-bundle` 0.4.0-alpha, leurs dernières versions de sécurité ; les
+  versions antérieures ne sont plus acceptées.
+
+### Corrigé
+
+- Une lecture des entrées manquées qui échoue est reprise, et les entrées en direct l'attendent : la première arrivée
+  était montrée, et celles qui manquaient avant elle n'étaient plus jamais demandées.
+- Une absence plus longue que `history` est lue page après page : seule la première l'était, et une entrée arrivée en
+  direct pendant ce temps cachait le reste pour de bon.
+- Un sujet renouvelé pendant la lecture des entrées manquées est suivi : le spectateur restait hors ligne jusqu'au
+  rechargement de la page.
+- Un renouvellement dont l'avis s'est perdu est trouvé au retour de la connexion, par l'adresse que donne la route : la
+  page revenait à l'ancien sujet et ne recevait plus rien, sans le dire.
+- Une tour retirée de la page n'ouvre aucune connexion quand une réponse arrive en retard, et une tour remise sur la
+  page n'échoue plus sur la lecture de son premier passage.
+- La ligne d'état dit la connexion perdue jusqu'à ce que les entrées manquées soient lues : elle était vidée avant, même
+  quand la lecture échouait ensuite.
+- Les jets effacés du journal ne prennent aucune place parmi les entrées lues, celles qui suivent une position ou les
+  dernières : une page qui en était pleine revenait vide, même si d'autres entrées suivaient.
+- `TowerDrop` garde `droppedAt()` en UTC et la donne en UTC : avec un fuseau de PHP autre que l'UTC, cette date revenait
+  décalée, ou fausse d'une heure la nuit où l'on recule l'heure. La colonne ne change pas ; une application dont
+  l'horloge ne donne pas l'UTC convertit une fois les dépôts déjà gardés ; voir
+  [Mise à niveau](doc/fr/upgrading.md#depuis-la-021).
 
 ## 0.2.1-alpha - 2026-12-22
 
